@@ -13,3 +13,17 @@ index-students.html
 students-*.html
 css/students.css
 js/students-*.js
+
+# Android Studio 빌드 결과·개인 설정 (app/android)
+app/android/.gradle/
+app/android/.idea/
+app/android/.kotlin/
+app/android/local.properties
+app/android/build/
+app/android/app/build/
+app/android/captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.iml
