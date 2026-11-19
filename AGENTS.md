@@ -19,6 +19,7 @@
 - docs/, supabase/ 는 두 버전이 같이 쓰는 기획·DB 문서이며 배포하지 않는다.
 - 아래 규칙의 파일 경로(css/style.css, js/config.js, index.html 등)는 web/ 안을 기준으로 한다.
 - "빌드 도구 없이" 규칙은 web/ 에 적용한다. app/android/ 는 Android Studio(Gradle)로 빌드한다.
+- web/ 은 PWA다(manifest.webmanifest, sw.js, js/pwa.js, icons/). 새 페이지를 만들면 <head>에 다른 페이지와 같은 manifest·아이콘·pwa.js 세 줄을 넣고, sw.js의 PRECACHE 목록에 추가한 뒤 CACHE 이름의 숫자를 올린다.
 - 최상위의 students-*.html, animal.html, css/, js/, test/, VScode/, 컴퓨팅 팀플 자료/ 는 이 서비스와 관계없는 파일이다. 고치거나 옮기지 않는다.
 
 ## 기술 규칙
