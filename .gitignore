@@ -1,0 +1,15 @@
+# 개인 설정 (올리지 않음)
+.claude/settings.local.json
+
+# 가구 프로젝트와 관계없는 자료
+product-buildup/
+컴퓨팅 팀플 자료/
+test/
+VScode/
+data/
+parsed_reviews_all.txt
+animal.html
+index-students.html
+students-*.html
+css/students.css
+js/students-*.js
