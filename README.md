@@ -48,8 +48,8 @@
 
 ## 웹 버전 배포 (GitHub → Cloudflare Workers)
 
-이미 연결되어 있어요. Cloudflare 대시보드 → Workers & Pages의 `product1` Worker가 이 저장소의 `main`을 보고 있어서,
-`main`에 push할 때마다 자동으로 다시 배포돼요. 주소: `https://product1.jaeyun3912.workers.dev`
+이미 연결되어 있어요. Cloudflare 대시보드 → Workers & Pages의 `ttakmatchum` Worker(예전 이름 `product1`)가 이 저장소의 `main`을 보고 있어서,
+`main`에 push할 때마다 자동으로 다시 배포돼요. 주소: `https://ttakmatchum.team5.workers.dev` (2026-12-08 변경, 예전 주소 `product1.jaeyun3912.workers.dev`는 열리지 않아요)
 
 | 할 일 | 하는 곳 |
 |---|---|
