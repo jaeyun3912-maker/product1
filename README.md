@@ -46,18 +46,25 @@
 
 공방별 가격 계산식은 `web/js/shop.js`의 `Shop.makerPrice` 하나뿐이고, 가격 확인·추천·프로필이 모두 이것을 써요.
 
-## 웹 버전 배포 (GitHub → Cloudflare Pages)
+## 웹 버전 배포 (GitHub → Cloudflare Workers)
 
-Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → 이 저장소를 고른 뒤:
+이미 연결되어 있어요. Cloudflare 대시보드 → Workers & Pages의 `product1` Worker가 이 저장소의 `main`을 보고 있어서,
+`main`에 push할 때마다 자동으로 다시 배포돼요. 주소: `https://product1.jaeyun3912.workers.dev`
 
-| 설정 | 값 |
+| 할 일 | 하는 곳 |
 |---|---|
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | (비움) |
-| Build output directory | `web` |
+| 배포 성공 확인 | product1 → Deployments (초록색이면 성공, 빨간색이면 빌드 로그 확인) |
+| 주소 이름 바꾸기 | product1 → Settings → General → Name. 바꾸면 옛 주소는 열리지 않아요 |
+| 내 도메인 연결 | product1 → Settings → Domains & Routes → Add → Custom domain |
 
-이후 `main`에 push할 때마다 web/이 다시 배포돼요.
+- 예전 안내의 Cloudflare **Pages**(`*.pages.dev`)가 아니라 **Workers**(`*.workers.dev`)로 배포해요.
+- Supabase 무료 프로젝트는 1주일쯤 쓰지 않으면 일시정지돼요. 가격 확인에서 "가격 정보를 불러오지 못했어요"가 나오면
+  Supabase 대시보드에서 프로젝트를 Restore 하세요. 발표·시연 전날과 당일 아침에 한 번씩 사이트를 열어 확인해요.
+
+## 발표용 가상 데이터
+
+진짜 공방과 아직 연결하지 않아서, 공방 정보와 가격은 가상 데이터예요. 모든 페이지 머리말 아래에 "시범 화면" 표시가 있어요.
+가상 공방 이름은 `supabase/seed/demo_makers.sql`을 Supabase SQL Editor에서 실행해 넣어요.
 
 ## 앱 버전 APK 만들기 (Android Studio)
 

@@ -220,6 +220,19 @@
   form.addEventListener('submit', onSubmit);
   form.addEventListener('input', onChange);
   form.addEventListener('change', onChange);
+
+  // 첫 화면의 상황 버튼(estimate.html?w=1200&h=750&d=350)으로 들어오면 그 치수를 채운다.
+  // 범위를 벗어난 값은 무시하고 기본값을 둔다.
+  (function fillFromAddress() {
+    const params = new URLSearchParams(location.search);
+    Object.keys(LIMITS).forEach(function (key) {
+      const v = Number(params.get(key));
+      if (params.has(key) && Number.isInteger(v) && v >= LIMITS[key].min && v <= LIMITS[key].max) {
+        document.getElementById(key).value = v;
+      }
+    });
+  })();
+
   syncPresets();
   drawPreview();
 })();

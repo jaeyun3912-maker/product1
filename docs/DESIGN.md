@@ -36,6 +36,9 @@
 | 표 | 카드 배경, 줄 사이 먹 15% 선. 휴대폰에서는 가로 스크롤 |
 | 알림 메시지 | 카드 안 왼쪽 4px 색 띠 + 아이콘 + 한 문장. 성공=나무, 오류=경고 |
 | 머리말 메뉴 | 로고 옆에 둥근 버튼 줄(가격 확인·이용 방법·비교). 내 주문·로그인은 그 페이지를 만들 때 다시 넣는다 (PRD 4-0절). 버튼마다 각자의 페이지로 이동하고, 지금 페이지의 버튼은 `aria-current="page"`로 나무색 표시. 화면이 좁으면 로고 아래로 넘어감 |
+| 시범 화면 표시 | 모든 페이지의 머리말 바로 아래(돌아가기보다 위)에 `demo-bar` 한 줄: "시범 화면이에요. 공방 정보와 가격은 발표를 위한 가상 데이터예요." 진짜 공방과 연결하면 뺀다. 꼬리말에는 "시범 지역: 서울 마포구·서대문구" |
+| 꼬리말 문의 | 모든 페이지 꼬리말에 보조 버튼 모양 링크 "카카오톡 채널로 문의하기" (`kakao-link`, 채팅 주소 `https://pf.kakao.com/_wtxlxmX/chat`, 새 창). 주소를 바꿀 때는 `js/shop.js`의 `KAKAO_CHANNEL_URL`도 같이 바꾼다 |
+| 첫 화면 맨 위 | 휴대폰: 제목 → 설명 → 주 버튼 → 치수선이 있는 수납장 그림(SVG, 5색 선) → 상황 버튼(창문 아래·냉장고 옆·현관, `estimate.html?w=&h=&d=`로 이동) → 체크 3개. 넓은 화면: 왼쪽 글·버튼, 오른쪽 그림 |
 | 돌아가기 | index.html을 뺀 모든 페이지에서 머리말 바로 아래에 둔다. 글자는 "← 돌아가기", 클래스는 `back-bar`(바깥) + `wrap` + `back-link`(링크). 가는 곳: estimate.html·how.html·compare.html → index.html, recommend.html → estimate.html, maker.html → recommend.html(같은 사양 주소), login.html → index.html, orders.html → index.html |
 
 ## 상태 표시

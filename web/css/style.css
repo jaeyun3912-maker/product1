@@ -77,6 +77,9 @@ a { color: var(--wood); }
 .site-nav a:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 
 /* 하위 페이지 머리말 바로 아래의 돌아가기 링크 (docs/DESIGN.md 공통 요소) */
+/* 시범 화면 표시 — 모든 페이지 머리말 바로 아래 (가상 데이터임을 알린다) */
+.demo-bar { background: var(--card); border-bottom: 1px solid var(--line); }
+.demo-bar p { margin: 0 auto; padding-top: 8px; padding-bottom: 8px; font-size: var(--fs-small); color: var(--ink-muted); }
 .back-bar { border-bottom: 1px solid var(--line); }
 .back-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
@@ -88,6 +91,9 @@ a { color: var(--wood); }
 .site-footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-muted); font-size: 14px; }
 .site-footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .site-footer .logo { font-size: var(--fs-body); }
+.site-footer .kakao-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.site-footer .kakao-link:hover { border-color: var(--wood); color: var(--wood); }
+.site-footer .kakao-link:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 
 /* ---------- 구역 ---------- */
 .section { padding: 56px 0; }
@@ -95,8 +101,35 @@ a { color: var(--wood); }
 .section--alt .card { background: var(--bg); }
 .section h2 + .lead, .section h2 + .grid, .section h2 + .faq, .section h2 + .steps, .section h2 + .table-scroll { margin-top: 12px; }
 
-.hero { padding: 48px 0 56px; }
+.hero { padding: 40px 0 56px; }
 .hero .lead { margin-bottom: 24px; }
+/* 첫 화면 맨 위: 휴대폰은 글 → 그림 → 상황 버튼 순서, 넓은 화면은 왼쪽 글·버튼, 오른쪽 그림 */
+.hero__inner { display: grid; gap: 28px; }
+.hero__cta { width: 100%; }
+.hero__art { margin: 0; }
+.hero__art svg { display: block; width: 100%; height: auto; }
+.hero__art figcaption { margin-top: 8px; text-align: center; }
+.hero__more .checks { margin-top: 20px; }
+@media (min-width: 768px) {
+  .hero { padding: 64px 0 72px; }
+  .hero__inner { grid-template-columns: 1fr 1fr; grid-template-areas: "text art" "more art"; gap: 24px 48px; align-items: start; }
+  .hero__text { grid-area: text; }
+  .hero__art { grid-area: art; align-self: center; }
+  .hero__more { grid-area: more; }
+  .hero__cta { width: auto; }
+}
+/* 첫 화면 그림 (5색 안에서 선으로만) */
+.art__room { fill: var(--card); stroke: var(--line); }
+.art__window { fill: var(--bg); stroke: var(--ink-muted); stroke-width: 2; }
+.art__wall { fill: none; stroke: var(--ink-muted); stroke-width: 2; }
+.art__cab { fill: var(--bg); stroke: var(--wood); stroke-width: 3; }
+.art__shelf { fill: none; stroke: var(--wood); stroke-width: 2; }
+.art__dim { fill: none; stroke: var(--wood); stroke-width: 1.5; }
+.art__label-bg { fill: var(--card); }
+.art__label { fill: var(--wood); font-family: var(--font-body); font-size: 12px; font-weight: 700; }
+
+/* 약속 카드의 큰 숫자 */
+.stat { font-family: var(--font-title); font-weight: 700; font-size: var(--fs-price); color: var(--wood); line-height: 1.2; margin: 0 0 8px; }
 
 .checks { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
 .checks li::before { content: "✓ "; color: var(--wood); font-weight: 700; }
@@ -132,12 +165,17 @@ a { color: var(--wood); }
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-input); padding: 0 12px;
 }
 .input:focus, .input-unit:focus-within { outline: none; border-color: var(--wood); }
-.input-unit input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; padding: 0; outline: none; }
+.input-unit input { flex: 1; width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; padding: 0; outline: none; }
 .input-unit span { font-size: var(--fs-small); color: var(--ink-muted); }
 .input-unit.is-invalid { border-color: var(--warn); }
 
 .dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.dim { font-size: var(--fs-small); color: var(--ink-muted); display: grid; gap: 4px; }
+.dims .input-unit { padding: 0 8px; gap: 2px; }
+/* 휴대폰 폭에서 네 자리 치수가 잘리지 않도록 숫자 화살표를 숨긴다 */
+.dims input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.dims input[type="number"]::-webkit-inner-spin-button,
+.dims input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.dim { font-size: var(--fs-small); color: var(--ink-muted); display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
 
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
@@ -145,7 +183,7 @@ a { color: var(--wood); }
 .choice input:checked + span { background: var(--wood); border-color: var(--wood); color: var(--card); }
 .choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* 상황별 예시 치수 버튼 (estimate) — 선택지와 같은 모양 */
-.preset { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); cursor: pointer; }
+.preset { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); cursor: pointer; }
 .preset[aria-pressed="true"] { background: var(--wood); border-color: var(--wood); color: var(--card); }
 .preset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 

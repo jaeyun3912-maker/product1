@@ -4,7 +4,7 @@
 // - 인터넷이 끊겼을 때만 저장해 둔 파일을 보여 준다.
 // 새 페이지를 만들면 아래 PRECACHE 목록에 추가하고 CACHE 이름의 숫자를 올린다.
 
-const CACHE = 'ttakmatchum-v5';
+const CACHE = 'ttakmatchum-v7';
 
 const PRECACHE = [
   './',
