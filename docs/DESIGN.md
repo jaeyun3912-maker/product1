@@ -35,7 +35,7 @@
 | 카드 | 카드 배경, 먹 15% 테두리, 모서리 16px, 안쪽 여백 20px. 그림자 없음 |
 | 표 | 카드 배경, 줄 사이 먹 15% 선. 휴대폰에서는 가로 스크롤 |
 | 알림 메시지 | 카드 안 왼쪽 4px 색 띠 + 아이콘 + 한 문장. 성공=나무, 오류=경고 |
-| 머리말 메뉴 | 로고 옆에 둥근 버튼 줄(가격 확인·이용 방법·비교·내 주문·로그인). 버튼마다 각자의 페이지로 이동하고, 지금 페이지의 버튼은 `aria-current="page"`로 나무색 표시. 화면이 좁으면 로고 아래로 넘어감 |
+| 머리말 메뉴 | 로고 옆에 둥근 버튼 줄(가격 확인·이용 방법·비교). 내 주문·로그인은 그 페이지를 만들 때 다시 넣는다 (PRD 4-0절). 버튼마다 각자의 페이지로 이동하고, 지금 페이지의 버튼은 `aria-current="page"`로 나무색 표시. 화면이 좁으면 로고 아래로 넘어감 |
 | 돌아가기 | index.html을 뺀 모든 페이지에서 머리말 바로 아래에 둔다. 글자는 "← 돌아가기", 클래스는 `back-bar`(바깥) + `wrap` + `back-link`(링크). 가는 곳: estimate.html·how.html·compare.html → index.html, recommend.html → estimate.html, maker.html → recommend.html(같은 사양 주소), login.html → index.html, orders.html → index.html |
 
 ## 상태 표시

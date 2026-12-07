@@ -21,6 +21,31 @@
 - web/은 PWA예요. 배포된 사이트에서 휴대폰 브라우저의 "홈 화면에 추가"로 설치할 수 있어요.
   (안드로이드 앱 안과, 파일을 더블클릭해 연 화면에서는 PWA가 꺼져 있어요.)
 
+## 첫 운영 범위 (docs/PRD.md 4-0절)
+
+수납장 1품목 · 소재 2가지 · 문 2가지 · 공방 1~2곳으로 시작해요.
+
+| 화면 | 파일 | 상태 |
+|---|---|---|
+| 소개 | `web/index.html` | 완성 |
+| 가격 확인 | `web/estimate.html` | 완성 |
+| 이용 방법 · 비교 | `web/how.html` · `web/compare.html` | 완성 |
+| 공방 추천 | `web/recommend.html` | 완성 (공방 데이터 입력 후 시험 필요) |
+| 공방 프로필 | `web/maker.html` | 완성 (공방 데이터 입력 후 시험 필요) |
+| 로그인 · 내 주문 · 관리자 | — | 첫 달은 만들지 않음. 주문은 카카오톡 채널, 관리는 Supabase 대시보드 |
+
+### 운영 시작 전에 할 일
+
+1. **카카오톡 채널 주소 넣기**: `web/js/shop.js` 맨 위 `KAKAO_CHANNEL_URL = ''`에 채널 주소(`https://pf.kakao.com/...`)를 넣는다.
+   비어 있으면 주문 요청 구역에 "카카오톡 채널 준비 중"(누를 수 없음)이 나온다.
+2. **공방 데이터 넣기** (Supabase 대시보드 → Table Editor)
+   - `makers`: 공방 이름, 제작자 이름, 배송·설치비, `is_verified` = true, `verified_at` = 실사일
+   - `prices`: `item` = `cabinet`, `material` = `lpm` 또는 `ply`, 기본가·㎡당 가격·문 가격·최대 치수·제작 기간
+   - `maker_photos`: Storage `maker-photos`에 사진을 올리고, 경로와 `kind`(`workshop` 작업장 / `work` 제작 사례)를 넣는다
+3. **시험**: 가격 확인 → 공방 추천 → 공방 프로필 → 요청 내용 복사까지 가상 주문 3건
+
+공방별 가격 계산식은 `web/js/shop.js`의 `Shop.makerPrice` 하나뿐이고, 가격 확인·추천·프로필이 모두 이것을 써요.
+
 ## 웹 버전 배포 (GitHub → Cloudflare Pages)
 
 Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → 이 저장소를 고른 뒤:

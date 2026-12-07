@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공방 추천 — 딱맞춤</title>
+<meta name="description" content="입력한 사양을 만들 수 있는 실사 완료 공방 최대 3곳을 공방별 가격과 함께 보여 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/pwa.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/shop.js" defer></script>
+<script src="js/recommend.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="index.html" class="logo">
+      <svg class="logo__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M4 16h24M16 16v12M2 3h28M2 1v4M30 1v4" stroke="currentColor" stroke-width="2.2"/></svg>
+      딱맞춤
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="estimate.html">가격 확인</a>
+      <a href="how.html">이용 방법</a>
+      <a href="compare.html">비교</a>
+    </nav>
+  </div>
+</header>
+
+<div class="back-bar">
+  <div class="wrap"><a href="estimate.html" class="back-link">← 돌아가기</a></div>
+</div>
+
+<main>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">공방 추천</p>
+      <h1>이 사양을 만들 수 있는 공방</h1>
+
+      <div class="card spec-card" id="spec-summary">
+        <p class="small muted">내 사양</p>
+        <p class="spec-card__text" id="spec-text"></p>
+        <a href="estimate.html" class="small">사양 바꾸기</a>
+      </div>
+
+      <div class="recommend-status" id="recommend-status" role="status" aria-live="polite"></div>
+      <div class="maker-list" id="maker-list"></div>
+
+      <div class="card order-panel" id="order-panel" hidden></div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p><strong class="logo">딱맞춤</strong><br>우리 집 치수에 맞춘 공방 가구</p>
+    <p class="small">수도권 우선 서비스<br>© 2026 딱맞춤</p>
+  </div>
+</footer>
+
+</body>
+</html>

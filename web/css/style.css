@@ -144,6 +144,10 @@ a { color: var(--wood); }
 .choice span { display: block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; cursor: pointer; background: var(--card); }
 .choice input:checked + span { background: var(--wood); border-color: var(--wood); color: var(--card); }
 .choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* 상황별 예시 치수 버튼 (estimate) — 선택지와 같은 모양 */
+.preset { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); cursor: pointer; }
+.preset[aria-pressed="true"] { background: var(--wood); border-color: var(--wood); color: var(--card); }
+.preset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- 표 ---------- */
 .table-scroll { overflow-x: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); }
@@ -191,3 +195,22 @@ a { color: var(--wood); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; }
 .faq details p { padding-bottom: 16px; color: var(--ink-muted); }
+
+/* ---------- 공방 추천 · 공방 프로필 (recommend, maker) ---------- */
+.spec-card { margin-top: 16px; display: grid; gap: 4px; }
+.spec-card__text { font-weight: 700; }
+.recommend-status { margin-top: 24px; }
+.maker-list { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 768px) { .maker-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.maker-card { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.maker-card h3 { margin: 0; }
+.card-actions { display: grid; gap: 8px; margin-top: 8px; }
+.order-panel { margin-top: 24px; display: grid; gap: 12px; scroll-margin-top: 16px; }
+.order-panel h2 { margin: 0; }
+.order-text { white-space: pre-line; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-input); padding: 14px; font-size: 14px; overflow-wrap: anywhere; }
+
+.maker-profile { display: grid; gap: 32px; }
+.maker-profile h2 { margin-bottom: 12px; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 768px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-input); border: 1px solid var(--line); background: var(--card); }

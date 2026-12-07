@@ -14,6 +14,7 @@
 <script src="js/pwa.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script src="js/config.js" defer></script>
+<script src="js/shop.js" defer></script>
 <script src="js/estimate.js" defer></script>
 </head>
 <body>
@@ -28,8 +29,6 @@
       <a href="estimate.html" aria-current="page">가격 확인</a>
       <a href="how.html">이용 방법</a>
       <a href="compare.html">비교</a>
-      <a href="orders.html">내 주문</a>
-      <a href="login.html">로그인</a>
     </nav>
   </div>
 </header>
@@ -52,24 +51,31 @@
             <legend class="label">품목</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="item" value="cabinet" checked><span>수납장</span></label>
-              <label class="choice"><input type="radio" name="item" value="desk"><span>책상</span></label>
-              <label class="choice"><input type="radio" name="item" value="gap"><span>틈새장</span></label>
-              <label class="choice"><input type="radio" name="item" value="shoe"><span>신발장</span></label>
-              <label class="choice"><input type="radio" name="item" value="shelf"><span>선반</span></label>
             </div>
+            <p class="small muted">틈새장·신발장도 폭과 깊이를 맞춘 수납장으로 만들어요.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="label">어디에 둘 건가요?</legend>
+            <div class="choices" id="presets">
+              <button type="button" class="preset" data-w="1200" data-h="750" data-d="350" aria-pressed="true">창문 아래</button>
+              <button type="button" class="preset" data-w="250" data-h="1800" data-d="600" aria-pressed="false">냉장고 옆</button>
+              <button type="button" class="preset" data-w="800" data-h="1200" data-d="350" aria-pressed="false">현관</button>
+            </div>
+            <p class="small muted">누르면 많이 쓰는 치수가 채워져요. 내 공간에 맞게 고쳐 주세요.</p>
           </fieldset>
 
           <fieldset class="field">
             <legend class="label">치수 (줄자로 잰 그대로)</legend>
             <div class="dims">
               <label class="dim">가로
-                <span class="input-unit"><input type="number" id="w" inputmode="numeric" min="200" max="3000" value="1280" required><span>mm</span></span>
+                <span class="input-unit"><input type="number" id="w" inputmode="numeric" min="200" max="3000" value="1200" required><span>mm</span></span>
               </label>
               <label class="dim">높이
-                <span class="input-unit"><input type="number" id="h" inputmode="numeric" min="200" max="2400" value="740" required><span>mm</span></span>
+                <span class="input-unit"><input type="number" id="h" inputmode="numeric" min="200" max="2400" value="750" required><span>mm</span></span>
               </label>
               <label class="dim">깊이
-                <span class="input-unit"><input type="number" id="d" inputmode="numeric" min="150" max="800" value="400" required><span>mm</span></span>
+                <span class="input-unit"><input type="number" id="d" inputmode="numeric" min="150" max="800" value="350" required><span>mm</span></span>
               </label>
             </div>
           </fieldset>
@@ -79,16 +85,14 @@
             <div class="choices">
               <label class="choice"><input type="radio" name="material" value="lpm" checked><span>LPM 화이트</span></label>
               <label class="choice"><input type="radio" name="material" value="ply"><span>자작 합판</span></label>
-              <label class="choice"><input type="radio" name="material" value="oak"><span>오크 원목</span></label>
             </div>
           </fieldset>
 
           <fieldset class="field">
-            <legend class="label">문·서랍</legend>
+            <legend class="label">문</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="door" value="open" checked><span>오픈형</span></label>
               <label class="choice"><input type="radio" name="door" value="door"><span>여닫이 문</span></label>
-              <label class="choice"><input type="radio" name="door" value="door_drawer"><span>문 + 서랍</span></label>
             </div>
           </fieldset>
 

@@ -68,17 +68,10 @@
     return message;
   }
 
-  // 판재 면적(㎡): 양옆 + 위아래 + 뒤판
-  function boardArea(spec) {
-    return (2 * spec.h * spec.d + 2 * spec.w * spec.d + spec.w * spec.h) / 1e6;
-  }
-
+  // 공방별 가격: js/shop.js 의 Shop.makerPrice 하나만 쓴다.
+  // 공방 추천·공방 프로필과 같은 식이라 가격 범위와 공방별 가격이 항상 일치한다.
   function makerPrice(row, spec) {
-    let price = row.base_price + Math.round(boardArea(spec) * row.area_price);
-    if (spec.door === 'door') price += row.door_price;
-    if (spec.door === 'door_drawer') price += row.door_price + row.drawer_price;
-    price += row.makers.install_fee;
-    return price;
+    return Shop.makerPrice(row, row.makers.install_fee, spec);
   }
 
   function recommendUrl(spec) {
@@ -194,8 +187,29 @@
     }
   }
 
+  // 상황별 예시 치수: 누르면 치수 칸을 채운다. 치수가 예시와 같을 때만 그 버튼이 눌린 상태로 보인다.
+  const presets = Array.from(document.querySelectorAll('#presets .preset'));
+
+  function syncPresets() {
+    const spec = readSpec();
+    presets.forEach(function (btn) {
+      const same = Number(btn.dataset.w) === spec.w && Number(btn.dataset.h) === spec.h && Number(btn.dataset.d) === spec.d;
+      btn.setAttribute('aria-pressed', same ? 'true' : 'false');
+    });
+  }
+
+  presets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('w').value = btn.dataset.w;
+      document.getElementById('h').value = btn.dataset.h;
+      document.getElementById('d').value = btn.dataset.d;
+      form.dispatchEvent(new Event('change'));
+    });
+  });
+
   // 사양을 바꾸면 이전 결과는 숨긴다.
   function onChange() {
+    syncPresets();
     drawPreview();
     if (!output.hidden) {
       output.hidden = true;
@@ -206,5 +220,6 @@
   form.addEventListener('submit', onSubmit);
   form.addEventListener('input', onChange);
   form.addEventListener('change', onChange);
+  syncPresets();
   drawPreview();
 })();
